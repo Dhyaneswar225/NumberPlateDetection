@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Plate Detection App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #eef2f3, #8e9eab);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      max-width: 700px;
+      width: 100%;
+      padding: 30px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #007bff;
+      font-weight: 600;
+    }
+
+    .form-control-file {
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 8px;
+      width: 100%;
+      background: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+
+    .form-control-file:hover {
+      background: #f1f1f1;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    hr {
+      margin: 30px 0;
+      border-top: 2px solid #eee;
+    }
+
+    table img {
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th {
+      width: 40%;
+      color: #555;
+    }
+
+    td {
+      vertical-align: middle;
+    }
+
+    .result-title {
+      text-align: center;
+      color: #007bff;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number Plate Detection</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group mb-3">
+        <label for="file" class="form-label fw-bold">Select an Image:</label>
+        <input type="file" class="form-control-file" id="file" name="file" accept="image/*" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload & Detect</button>
+    </form>
+
+    {% if upload %}
+    <hr>
+    <h2 class="result-title">Detection Results</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <tr>
+          <th>Original Image</th>
+          <td><img src="{{ original_image }}" alt="Original" width="300"></td>
+        </tr>
+        <tr>
+          <th>With Bounding Box</th>
+          <td><img src="{{ bbox_image }}" alt="Bounding Box" width="300"></td>
+        </tr>
+        {% if cropped_image %}
+        <tr>
+          <th>Cropped Plate</th>
+          <td><img src="{{ cropped_image }}" alt="Cropped" width="200"></td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th>Detected Number Plate</th>
+          <td><h5 class="text-success">{{ plate_text }}</h5></td>
+        </tr>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

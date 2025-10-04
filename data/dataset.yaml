@@ -1,0 +1,5 @@
+path: ./data/subsampled_large_license_plate
+train: train/images
+val: val/images
+nc: 1
+names: ['license_plate']
